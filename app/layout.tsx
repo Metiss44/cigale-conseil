@@ -1,16 +1,10 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
 import Script from 'next/script';
+import "./polices.css";
 import './globals.css';
 import { HashScrollFix } from '@/components/HashScrollFix';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-poppins',
-});
+import { prechargerPolices } from "@/lib/polices";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cigaleconseil.fr'),
@@ -68,9 +62,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  prechargerPolices();
   return (
-    <html lang="fr" className={`scroll-smooth ${poppins.variable}`}>
-      <body className={`${poppins.className} bg-brand-cream text-brand-sage-dark relative`}>
+    <html lang="fr" className="scroll-smooth">
+      <body className={`police-poppins bg-brand-cream text-brand-sage-dark relative`}>
         {/* Background image for the first section (behind header + hero) - limited to hero height */}
         <div
           aria-hidden="true"

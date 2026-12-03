@@ -1,0 +1,6 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Polices hébergées avec le site : le nom change avec le contenu, cache d'un an.
+/polices/*
+  Cache-Control: public, max-age=31536000, immutable
