@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Poppins } from 'next/font/google';
 import { Suspense } from 'react';
+import Script from 'next/script';
 import './globals.css';
 import { HashScrollFix } from '@/components/HashScrollFix';
 
@@ -80,6 +81,10 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <HashScrollFix />
         </Suspense>
+        {/* Widgets de l'agence (avis Google et Instagram de Cigale), adresses figées données par le
+            configurateur ; remplacent Elfsight depuis le 3 déc. 2026. */}
+        <Script src="https://widget.matiss-cottard.com/v3.js" async />
+        <Script src="https://widget.matiss-cottard.com/v/social-2.1.2.js" async />
       </body>
     </html>
   );

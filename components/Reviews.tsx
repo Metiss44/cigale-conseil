@@ -1,13 +1,8 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 
 export const Reviews: React.FC = () => {
-     useEffect(() => {
-        // The external script will handle the widget rendering.
-        // This effect ensures React lifecycle compatibility.
-    }, []);
-
     return (
         <section id="avis" className="bg-gradient-to-br from-brand-pink-soft/30 to-brand-pink-medium/20 py-20 md:py-28">
             <div className="container mx-auto px-6">
@@ -18,7 +13,10 @@ export const Reviews: React.FC = () => {
                     </p>
                 </div>
                 <div className="mt-12">
-                    <div className="elfsight-app-6e1ef30a-d181-4bc5-a6c6-f21fba013bb6" data-elfsight-app-lazy></div>
+                    {/* Code du configurateur des widgets de l'agence (client « cigale-conseil »), sans retouche ;
+                        remplace Elfsight depuis le 3 déc. 2026. Couleurs du widget : on reconnaît Google. */}
+                    {/* @ts-ignore */}
+                    <google-reviews-widget slug="cigale-conseil"></google-reviews-widget>
                 </div>
             </div>
         </section>

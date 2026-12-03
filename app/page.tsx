@@ -9,7 +9,6 @@ import { Contact } from '@/components/Contact';
 import Partners from '@/components/Partners';
 import { FooterWrapper } from '@/components/FooterWrapper';
 import { CicadaBackground } from '@/components/CicadaBackground';
-import Script from 'next/script';
 import { faqItems } from '@/data/faq';
 
 const faqJsonLd = {
@@ -123,7 +122,6 @@ export default function Home() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
             />
-            <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" />
             <CicadaBackground />
             <Header />
             <main>

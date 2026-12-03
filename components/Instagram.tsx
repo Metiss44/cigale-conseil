@@ -1,12 +1,8 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 
 export const Instagram: React.FC = () => {
-    useEffect(() => {
-        // The external script will handle the widget rendering.
-    }, []);
-
     return (
         <section className="bg-gradient-to-br from-brand-pink-soft/20 via-brand-cream to-brand-pink-soft/15 py-20 md:py-28">
             <div className="container mx-auto px-6">
@@ -17,7 +13,17 @@ export const Instagram: React.FC = () => {
                     </p>
                 </div>
                 <div className="mt-12">
-                    <div className="elfsight-app-694957ce-9b48-46d5-9f89-3d5134bdc961" data-elfsight-app-lazy></div>
+                    {/* Code du configurateur des widgets de l'agence (client « cigale-conseil »), sans retouche ;
+                        remplace Elfsight depuis le 3 déc. 2026 : une rangée de 6 sur ordinateur, 2 de 3 sur téléphone. */}
+                    {/* @ts-ignore */}
+                    <social-feed-widget
+                        slug="cigale-conseil"
+                        platform="instagram"
+                        template="mosaique"
+                        columns="6"
+                        max-posts="6"
+                        post-click="popup"
+                    ></social-feed-widget>
                 </div>
             </div>
         </section>
