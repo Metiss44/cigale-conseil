@@ -3,20 +3,13 @@
 
 import React, { useEffect, useState } from 'react';
 import { preload } from 'react-dom';
-import Image from 'next/image';
 import { Wifi } from 'lucide-react';
-
-// Fond de l'accueil : les variantes WebP que l'optimiseur de Vercel servait (mêmes octets, même choix selon
-// l'écran), figées dans public/images/accueil pour garder le rendu validé sans optimiseur d'images.
-// 40 Ko sur téléphone au lieu des 475 Ko de l'original.
-const FOND_ACCUEIL = '/images/accueil/pastel-leaves-hero.webp';
-const FOND_ACCUEIL_VARIANTES = [640, 750, 828, 1080, 1200]
-    .map((largeur) => `/images/accueil/pastel-leaves-hero-${largeur}.webp ${largeur}w`)
-    .concat(`${FOND_ACCUEIL} 1920w`)
-    .join(', ');
+import { FOND_ACCUEIL, PHOTO_EVA } from '../lib/images-figees';
 
 export const Hero: React.FC = () => {
-    preload(FOND_ACCUEIL, { as: 'image', imageSrcSet: FOND_ACCUEIL_VARIANTES, imageSizes: '100vw', fetchPriority: 'high' });
+    // Préchargements identiques à ceux que next/image produisait avec « priority ».
+    preload(FOND_ACCUEIL.src, { as: 'image', imageSrcSet: FOND_ACCUEIL.srcSet, imageSizes: FOND_ACCUEIL.sizes });
+    preload(PHOTO_EVA.src, { as: 'image', imageSrcSet: PHOTO_EVA.srcSet });
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -29,11 +22,10 @@ export const Hero: React.FC = () => {
             <div className="absolute inset-0 z-0 opacity-60 pointer-events-none">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                    src={FOND_ACCUEIL}
-                    srcSet={FOND_ACCUEIL_VARIANTES}
-                    sizes="100vw"
+                    src={FOND_ACCUEIL.src}
+                    srcSet={FOND_ACCUEIL.srcSet}
+                    sizes={FOND_ACCUEIL.sizes}
                     alt=""
-                    fetchPriority="high"
                     decoding="async"
                     className="object-cover"
                     style={{ position: 'absolute', height: '100%', width: '100%', left: 0, top: 0, right: 0, bottom: 0, color: 'transparent' }}
@@ -65,13 +57,16 @@ export const Hero: React.FC = () => {
                     {/* Right side - Image shifted right (center on mobile) */}
                     <div className="relative mx-auto lg:ml-auto lg:mr-0 max-w-md perspective-1000">
                         <div className="relative z-10 bg-gradient-to-br from-brand-pink-soft to-brand-pink-medium/30 rounded-[2rem] p-2 shadow-2xl transform rotate-2 hover:rotate-0 transition-all duration-700 ease-out hover:scale-[1.02]">
-                            <Image
-                                src="https://cdn.cigaleconseil.fr/illustrations/photo-eva-1.webp"
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src={PHOTO_EVA.src}
+                                srcSet={PHOTO_EVA.srcSet}
                                 alt="Eva Perez, experte-comptable"
                                 width={600}
                                 height={750}
+                                decoding="async"
                                 className="rounded-[1.8rem] w-full h-auto object-cover shadow-inner"
-                                priority
+                                style={{ color: 'transparent' }}
                             />
                         </div>
                         {/* Decorative elements behind */}

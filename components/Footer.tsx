@@ -1,8 +1,8 @@
 
 import Link from 'next/link';
 import React from 'react';
-import Image from 'next/image';
 import { Linkedin, Instagram } from 'lucide-react';
+import { LOGO_BLANC } from '../lib/images-figees';
 
 interface FooterProps {
     openModal: () => void;
@@ -14,12 +14,17 @@ export const Footer: React.FC<FooterProps> = ({ openModal }) => {
             <div className="container mx-auto px-6 py-12">
                 <div className="grid md:grid-cols-3 gap-8 text-center md:text-left">
                     <div>
-                        <Image
-                            src="https://cdn.cigaleconseil.fr/illustrations/logo-ciagale-blanc.webp"
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={LOGO_BLANC.src}
+                            srcSet={LOGO_BLANC.srcSet}
                             alt="Cigale Conseil Logo"
                             width={200}
                             height={56}
+                            loading="lazy"
+                            decoding="async"
                             className="h-14 w-auto mx-auto md:mx-0"
+                            style={{ color: 'transparent' }}
                         />
                         <p className="mt-4 text-sm text-brand-sage-light">
                             e.perez@cigaleconseil.fr<br />

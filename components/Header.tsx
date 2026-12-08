@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { navLinks } from '../constants';
+import { LOGO_BLANC, LOGO_COULEUR } from '../lib/images-figees';
 
 export const Header: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -124,12 +124,17 @@ export const Header: React.FC = () => {
 
                     {/* Center: Logo */}
                     <Link href="/#accueil" className="flex items-center justify-center lg:absolute lg:left-1/2 lg:-translate-x-1/2">
-                        <Image
-                            src={isScrolled ? 'https://cdn.cigaleconseil.fr/illustrations/logo-ciagale-blanc.webp' : 'https://cdn.cigaleconseil.fr/illustrations/logo-cigale.webp'}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={(isScrolled ? LOGO_BLANC : LOGO_COULEUR).src}
+                            srcSet={(isScrolled ? LOGO_BLANC : LOGO_COULEUR).srcSet}
                             alt="Cigale Conseil Logo"
                             width={240}
                             height={80}
+                            loading="lazy"
+                            decoding="async"
                             className={`transition-all duration-300 ${isScrolled ? 'h-12 md:h-16' : 'h-16 md:h-[4.5rem]'} w-auto`}
+                            style={{ color: 'transparent' }}
                         />
                     </Link>
 
