@@ -4,3 +4,7 @@
 # Polices hébergées avec le site : le nom change avec le contenu, cache d'un an.
 /polices/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Image d'accueil servie avec la page (recette, section 5) : jamais un nouveau contenu sous un nom déjà publié.
+/images/*
+  Cache-Control: public, max-age=31536000, immutable

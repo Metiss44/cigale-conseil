@@ -13,8 +13,7 @@
   },
   "workers_dev": false,
   "routes": [
-    { "pattern": "cigaleconseil.fr/*", "zone_name": "cigaleconseil.fr" },
-    { "pattern": "www.cigaleconseil.fr/*", "zone_name": "cigaleconseil.fr" }
+    { "pattern": "cigaleconseil.fr/*", "zone_name": "cigaleconseil.fr" }
   ],
   "preview_urls": false,
   "vars": { "CONTACT_HOSTING": "cloudflare" },

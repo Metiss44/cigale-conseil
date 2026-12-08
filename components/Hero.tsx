@@ -2,10 +2,21 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { preload } from 'react-dom';
 import Image from 'next/image';
 import { Wifi } from 'lucide-react';
 
+// Fond de l'accueil : les variantes WebP que l'optimiseur de Vercel servait (mêmes octets, même choix selon
+// l'écran), figées dans public/images/accueil pour garder le rendu validé sans optimiseur d'images.
+// 40 Ko sur téléphone au lieu des 475 Ko de l'original.
+const FOND_ACCUEIL = '/images/accueil/pastel-leaves-hero.webp';
+const FOND_ACCUEIL_VARIANTES = [640, 750, 828, 1080, 1200]
+    .map((largeur) => `/images/accueil/pastel-leaves-hero-${largeur}.webp ${largeur}w`)
+    .concat(`${FOND_ACCUEIL} 1920w`)
+    .join(', ');
+
 export const Hero: React.FC = () => {
+    preload(FOND_ACCUEIL, { as: 'image', imageSrcSet: FOND_ACCUEIL_VARIANTES, imageSizes: '100vw', fetchPriority: 'high' });
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -16,12 +27,16 @@ export const Hero: React.FC = () => {
         <section id="accueil" className="relative pt-32 md:pt-36 pb-12 md:pb-20 overflow-hidden">
             {/* Pastel Leaves Background Overlay */}
             <div className="absolute inset-0 z-0 opacity-60 pointer-events-none">
-                <Image
-                    src="/backgrounds/pastel-leaves-hero.png"
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src={FOND_ACCUEIL}
+                    srcSet={FOND_ACCUEIL_VARIANTES}
+                    sizes="100vw"
                     alt=""
-                    fill
+                    fetchPriority="high"
+                    decoding="async"
                     className="object-cover"
-                    priority
+                    style={{ position: 'absolute', height: '100%', width: '100%', left: 0, top: 0, right: 0, bottom: 0, color: 'transparent' }}
                 />
             </div>
 
